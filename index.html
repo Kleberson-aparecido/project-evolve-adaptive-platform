@@ -1,8 +1,55 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROJECT EVOLVE — Kleber Digital Future Systems Lab</title><style>:root{--c:#34d399}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:#070812;color:#f4f4ff}header{padding:48px 6vw;background:radial-gradient(circle at 20% 0,var(--c),transparent 45%)}h1{font-size:clamp(36px,7vw,76px);margin:8px 0;letter-spacing:-2px}.tag{color:var(--c);font-weight:800;letter-spacing:3px}main{padding:24px 6vw 60px;display:grid;gap:18px}.card{background:#12122b;border:1px solid #2a2a55;border-radius:20px;padding:22px}button{background:var(--c);color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:800;cursor:pointer;font-size:16px}.out{white-space:pre-wrap;background:#05050f;border-radius:14px;padding:16px;min-height:120px;line-height:1.6}.bar{height:12px;background:#222244;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--c);transition:width .5s}input,select{padding:12px;border-radius:12px;border:1px solid #333366;background:#0b0b20;color:#fff;width:100%;margin:8px 0}</style></head>
-<body><header><div class="tag">KLEBER DIGITAL • FUTURE SYSTEMS LAB • 2027</div><h1>🦋 PROJECT EVOLVE</h1><h2>O software que evolui com seus usuários</h2><p>A mesma aplicação se adapta a cada perfil, com experimentos e métricas contínuas.</p></header>
-<main><section class="card"><h3>▶ Demonstração ao vivo (dados fictícios)</h3><div class="bar"><i id="bar"></i></div><p><button onclick="run()">Executar demonstração</button></p><div class="out" id="out">Clique para ver PROJECT EVOLVE trabalhando.</div></section>
-<section class="card"><h3>Quem pagaria por isso?</h3><p>SaaS, fintechs, e-commerces e educação.</p><h3>Por que é tecnologia de 2027?</h3><p>Agentes de IA, automação inteligente, dados em tempo real e experiência que se adapta — não um site comum, um sistema vivo.</p></section></main>
-<script>
-const steps=["Inicializando núcleo de IA…","Lendo contexto e sinais em tempo real…","Agentes especializados colaborando…","Executando ação com segurança e registro…","✅ Concluído: resultado gerado, auditável e pronto para decisão humana."];
-function run(){let i=0;const o=document.getElementById('out'),b=document.getElementById('bar');o.textContent='';const t=setInterval(()=>{o.textContent+=steps[i]+'\n';b.style.width=((i+1)/steps.length*100)+'%';i++;if(i>=steps.length)clearInterval(t)},550)}
-</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECOFRONTEIRA — Consequências Indiretas de Decisões</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">PROJECT 2027 · 10/10</p>
+  <h1>ECOFRONTEIRA</h1>
+  <p class="sub">Analisador de fronteira de impacto: propaga uma decisão pelo grafo de dependências e separa o que é <strong>demonstrável</strong> nas relações cadastradas do que ainda é <strong>hipótese</strong> esperando dado.</p>
+  <p class="warn">Não prova causalidade. Mostra o que segue do mapa que você cadastrou — e onde o mapa ainda não tem evidência.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1 · Mapa de dependências</h2>
+    <div class="row">
+      <button type="button" data-example="delivery">Exemplo: mudar taxa de entrega</button>
+      <button type="button" data-example="loja">Exemplo: mudar horário da loja</button>
+      <label class="file">Importar JSON <input id="file" type="file" accept=".json,application/json"></label>
+    </div>
+    <textarea id="graph" rows="18" spellcheck="false" aria-label="Grafo em JSON"></textarea>
+    <p class="hint">Nós, arestas tipadas (<code>effect</code>, <code>evidence</code>, <code>strength</code>, <code>condition</code>) e <code>facts</code> atuais. Evidência: observed/documented = demonstrável; assumed/hypothesis = hipótese.</p>
+  </section>
+  <section class="card">
+    <h2>2 · Decisão</h2>
+    <div class="grid">
+      <label>Nó da decisão <select id="node"></select></label>
+      <label>Direção <select id="direction"><option value="increase">Aumentar / ativar</option><option value="decrease">Diminuir / reduzir</option></select></label>
+      <label>Intensidade <input id="magnitude" type="range" min="0.1" max="1" step="0.1" value="1"> <span id="magVal">1.0</span></label>
+    </div>
+    <button id="run" class="primary" type="button">Propagar e separar prova de hipótese</button>
+    <p id="error" class="error" role="alert"></p>
+  </section>
+  <section class="card" id="results" hidden>
+    <h2>3 · Fronteira de impacto</h2>
+    <div id="summary" class="chips"></div>
+    <svg id="map" role="img" aria-label="Mapa visual da propagação"></svg>
+    <div class="cols">
+      <div><h3 class="ok">Demonstrável no mapa</h3><ul id="demonstrable"></ul></div>
+      <div><h3 class="hyp">Hipótese — falta dado</h3><ul id="hypotheses"></ul></div>
+    </div>
+    <h3>Perguntas / dados faltantes</h3><ul id="questions"></ul>
+    <h3>Bloqueadas por condição</h3><ul id="blocked"></ul>
+    <h3>Estrutura</h3><p id="structure"></p>
+    <h3>Cenário inverso</h3><p id="inverse"></p>
+  </section>
+</main>
+<footer>Dados fictícios de exemplo · sem API paga · sem IA fictícia · roda 100% no navegador</footer>
+<script src="src/engine.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

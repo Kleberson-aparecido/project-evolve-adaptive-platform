@@ -1,0 +1,1 @@
+{"description":"Analisador de fronteira de impacto que separa consequências demonstráveis de hipóteses em grafo de dependências.","name":"ecofronteira","private":true,"scripts":{"start":"python3 -m http.server 8000","test":"node --test tests/engine.test.js"},"version":"1.0.0"}
